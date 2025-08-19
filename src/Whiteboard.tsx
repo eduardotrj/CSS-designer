@@ -98,7 +98,7 @@ const Whiteboard: React.FC<WhiteboardProps> = ({ mode }) => {
     <div
       style={{
         width: '100%',
-        height: '100vh',
+        height: '80vh',
         background: '#fff',
         border: '2px solid #ccc',
         position: 'relative',
