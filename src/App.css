@@ -1,9 +1,12 @@
 #root {
-  max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+  width: 100%;
+  height: 100vh;
 }
+
+/* Add over Whiteboard a grown effect from 40% width and 0% height; */
 
 .logo {
   height: 6em;
