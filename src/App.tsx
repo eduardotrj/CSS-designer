@@ -6,6 +6,7 @@ import CodeBox from './CodeBox'
 
 function App() {
   const [mode, setMode] = useState<'create' | 'edit'>('create');
+  const [boxes, setBoxes] = useState<Box[]>([]);
 
   return (
     <>
@@ -18,8 +19,8 @@ function App() {
           onGenerateCSS={() => {}}
         />
         <div style={{ marginLeft: '120px' }}>
-          <Whiteboard mode={mode} />
-          <CodeBox />
+          <Whiteboard mode={mode} boxes={boxes} setBoxes={setBoxes} />
+          <CodeBox boxes={boxes} />
         </div>
       </div>
     </>

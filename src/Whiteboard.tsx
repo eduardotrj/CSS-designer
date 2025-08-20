@@ -11,10 +11,11 @@ interface Box {
 
 interface WhiteboardProps {
   mode: 'create' | 'edit';
+  boxes: Box[];
+  setBoxes: React.Dispatch<React.SetStateAction<Box[]>>;
 }
 
-const Whiteboard: React.FC<WhiteboardProps> = ({ mode }) => {
-  const [boxes, setBoxes] = useState<Box[]>([]);
+const Whiteboard: React.FC<WhiteboardProps> = ({ mode, boxes, setBoxes }) => {
   const [draggedBoxId, setDraggedBoxId] = useState<number | null>(null);
   const [resizingBoxId, setResizingBoxId] = useState<number | null>(null);
   const [offset, setOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -60,6 +61,8 @@ const Whiteboard: React.FC<WhiteboardProps> = ({ mode }) => {
     setResizeStart({ x: e.clientX, y: e.clientY });
   };
 
+  const snap = (value: number) => Math.round(value / 10) * 10;
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (draggedBoxId !== null) {
       const rect = e.currentTarget.getBoundingClientRect();
@@ -67,7 +70,13 @@ const Whiteboard: React.FC<WhiteboardProps> = ({ mode }) => {
       const y = e.clientY - rect.top - offset.y;
       setBoxes(boxes =>
         boxes.map(box =>
-          box.id === draggedBoxId ? { ...box, x: x + offset.x, y: y + offset.y } : box
+          box.id === draggedBoxId
+            ? {
+                ...box,
+                x: snap(x + offset.x),
+                y: snap(y + offset.y),
+              }
+            : box
         )
       );
     } else if (resizingBoxId !== null) {
@@ -79,8 +88,8 @@ const Whiteboard: React.FC<WhiteboardProps> = ({ mode }) => {
           box.id === resizingBoxId
             ? {
                 ...box,
-                width: Math.max(40, box.width + dx),
-                height: Math.max(30, box.height + dy),
+                width: Math.max(40, snap(box.width + dx)),
+                height: Math.max(30, snap(box.height + dy)),
               }
             : box
         )
